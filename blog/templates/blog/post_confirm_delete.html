@@ -1,0 +1,22 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Удалить пост - Мой Блог{% endblock %}
+
+{% block content %}
+<div class="delete-confirm-page">
+    <h1>Удалить пост</h1>
+    
+    <div class="delete-warning">
+        <p>Вы уверены, что хотите удалить пост <strong>"{{ object.title }}"</strong>?</p>
+        <p class="warning-text">Это действие нельзя отменить.</p>
+    </div>
+
+    <form method="post" class="delete-form">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Да, удалить</button>
+            <a href="{% url 'blog:post_detail' object.pk %}" class="btn btn-outline">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

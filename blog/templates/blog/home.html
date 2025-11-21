@@ -1,0 +1,16 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Главная - Мой Блог{% endblock %}
+
+{% block content %}
+<div class="home-page">
+    <h1>Добро пожаловать в мой блог!</h1>
+    <p class="intro">Здесь вы можете читать интересные статьи и создавать свои собственные посты.</p>
+    
+    <div class="quick-links">
+        <a href="{% url 'blog:post_list' %}" class="btn btn-primary">Посмотреть все посты</a>
+        <a href="{% url 'blog:post_create' %}" class="btn btn-secondary">Создать новый пост</a>
+        <a href="{% url 'blog:about' %}" class="btn btn-outline">О нас</a>
+    </div>
+</div>
+{% endblock %}
